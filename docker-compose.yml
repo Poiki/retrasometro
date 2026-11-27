@@ -57,8 +57,7 @@ services:
       POSTGRES_USER: renfe
       POSTGRES_PASSWORD: renfe
       POSTGRES_DB: renfe_analytics
-    ports:
-      - "5432:5432"
+    # No published port: the app and the migration tool reach it on the compose network.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U renfe -d renfe_analytics"]
       interval: 5s

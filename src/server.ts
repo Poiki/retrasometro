@@ -252,6 +252,7 @@ export const startServer = (
   const apiKeyManager = new ApiKeyManager();
 
   const server = Bun.serve({
+    hostname: Bun.env.HOST ?? "0.0.0.0",
     port: config.port,
     async fetch(request, server) {
       const url = new URL(request.url);
